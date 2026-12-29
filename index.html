@@ -93,8 +93,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .go a,.list a,.foot a{color:inherit;font-weight:600;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:5px}
 .go a{display:inline-block;padding:8px 0}
 @media (hover:hover){.go a:hover,.list a:hover,.foot a:hover{text-decoration-color:#c8553d}}
-.noshot{border-left:14px solid var(--sun);padding-left:20px}
-.noshot h3{margin-top:0}
 
 .list{margin-top:24px;border-top:2px dashed var(--on-bg-soft)}
 .list li{padding:16px 0;border-bottom:2px dashed var(--on-bg-soft);display:grid;gap:2px 28px}
@@ -132,7 +130,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .work{grid-template-columns:repeat(6,1fr)}
   .job{grid-column:span 3}
   .job.big{grid-column:1/-1}
-  .job.third:last-child{grid-column:2/span 4}
   .job.big h3{font-size:34px}
   .job.big .shot{padding:12px}
   .list li{grid-template-columns:minmax(180px,1fr) 2.4fr;align-items:baseline}
@@ -146,7 +143,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .page{grid-template-columns:372px minmax(0,1fr);gap:64px;padding:64px 32px 72px;align-items:start}
   .side{align-self:stretch}
 }
-@media (min-width:860px){.job.third,.job.third:last-child{grid-column:span 2}.job.third h3{font-size:22px}}
 @media (min-width:1060px) and (min-height:800px){.receipt{position:sticky;top:36px}}
 @media (min-width:1060px) and (hover:hover){.receipt{transition:transform .35s ease}.receipt:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){
@@ -222,27 +218,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <div class="go"><a href="https://github.com/stickmanKE/NetPulse">See NetPulse on GitHub</a></div>
     </article>
 
-    <article class="job big noshot" id="mauzo">
+    <article class="job" id="mauzo">
+      <a class="shot" href="https://bunifulab.pythonanywhere.com/accounts/login/" tabindex="-1" aria-hidden="true"><img src="images/mauzo.webp" width="1200" height="750" alt="" loading="lazy"></a>
       <h3>Mauzo</h3>
-      <p>Sales and stock for everyday retail shops, with separate sign-ins for the owner, manager and cashier.</p>
+      <p>Barcode checkout, stock and reports for everyday retail shops, with separate sign-ins for the owner, manager and cashier.</p>
       <div class="go"><a href="https://bunifulab.pythonanywhere.com/accounts/login/">Try the Mauzo demo</a></div>
     </article>
 
-    <article class="job third" id="chakula-chetu">
+    <article class="job" id="chakula-chetu">
       <a class="shot" href="https://chakula-chetu.vercel.app/" tabindex="-1" aria-hidden="true"><img src="images/chakula-chetu.webp" width="900" height="562" alt="" loading="lazy"></a>
       <h3>Chakula Chetu</h3>
       <p>A baby-weaning planner that builds a week of meals from local Kenyan foods, with a sensory-friendly guide for autistic children.</p>
       <div class="go"><a href="https://chakula-chetu.vercel.app/">Plan a week of meals</a></div>
     </article>
 
-    <article class="job third" id="erc-unlock">
+    <article class="job" id="erc-unlock">
       <a class="shot" href="https://erc-unlock.vercel.app/" tabindex="-1" aria-hidden="true"><img src="images/erc-unlock.webp" width="900" height="562" alt="" loading="lazy"></a>
       <h3>Toyota ERC Unlock</h3>
       <p>Unlock codes for Toyota Japanese head units after a battery change. Pay by M‑Pesa or PayPal, in English or Swahili.</p>
       <div class="go"><a href="https://erc-unlock.vercel.app/">Open ERC Unlock</a></div>
     </article>
 
-    <article class="job third" id="tawi">
+    <article class="job" id="tawi">
       <a class="shot" href="https://stickmanke.github.io/Tawi/setup.html" tabindex="-1" aria-hidden="true"><img src="images/tawi.webp" width="900" height="562" alt="" loading="lazy"></a>
       <h3>Tawi</h3>
       <p>A free link page and portfolio for freelancers. Fill in a form, watch the page take shape, then download it and host it for nothing.</p>
