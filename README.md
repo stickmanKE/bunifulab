@@ -1,12 +1,15 @@
-# Bunifulab
+# Bunifu Lab
 
-Receipt-style link tree / portfolio for Mark Mgharo (Bunifulab), Mombasa, Kenya.
+Portfolio of Mark Mgharo (Bunifu Lab), Mombasa, Kenya. Live at [bunifulab.vercel.app](https://bunifulab.vercel.app/).
 
-Single static file: `index.html`. No build step, no dependencies (fonts load from Google Fonts).
+One static page (`index.html`) and an `images` folder. No build step and no dependencies; fonts load from Google Fonts.
 
 ## Deploy
-- **Vercel:** import this repo, framework preset "Other", no build command, output directory is the repo root.
+- **Vercel:** framework preset "Other", no build command, output directory is the repo root. A push to `main` updates the live site.
 - **GitHub Pages:** Settings > Pages > deploy from branch `main`, `/ (root)`.
 
 ## Edit
-Each project is an `<a class="item">` block. Copy one, change the link, name, tag (LIVE / DEMO / SRC / OSS) and description. Bump the `--i` value on new lines so the print animation stays in order.
+- **A project:** copy an `<article class="job">` block, change its `id`, text, link and picture, then add a matching line to the receipt (`<nav class="tab">`) and raise the total. Add `big` for full width or `third` for a small one.
+- **Pictures:** save them in `images` as WebP, 16:10 (for example 1200 x 750), using sample data only.
+- **Contact details:** change `CONTACT` near the bottom of `index.html`, and the WhatsApp and email links on the receipt.
+- **Link preview:** `images/share.jpg`, 1200 x 630, is what WhatsApp and other apps show when the link is shared.

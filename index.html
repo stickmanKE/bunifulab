@@ -3,254 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mark Mgharo — Bunifulab</title>
-<meta name="description" content="Useful software, practical tools, and things I’m building from Mombasa, Kenya.">
-<meta property="og:title" content="Mark Mgharo — Developer &amp; Builder">
-<meta property="og:description" content="Useful software, practical tools, and things I’m building from Mombasa, Kenya.">
+<title>Bunifu Lab | Business software and websites by Mark Mgharo, Mombasa</title>
+<meta name="description" content="Mark Mgharo builds tills, booking systems, M-Pesa payments and websites for Kenyan businesses. See the work and try the live demos.">
+<link rel="canonical" href="https://bunifulab.vercel.app/">
+<meta property="og:title" content="Bunifu Lab: software and websites for Kenyan businesses">
+<meta property="og:description" content="Tills, booking systems, M-Pesa payments and websites, built in Mombasa by Mark Mgharo.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bunifulab.vercel.app/">
+<meta property="og:image" content="https://bunifulab.vercel.app/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bunifu Lab receipt beside a screenshot of the Urembo Pro dashboard">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b211d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ece3d0; --ink:#1b211d; --paper:#fbf8f0; --muted:#6b6f66; --hl:#ffd24a;
-  --terra:#c8553d;--slip:#f4ecd2; --teal:#1f7a6d; --sun:#f2a93b; --stamp:#c8553d;
+  --bg:#ece3d0; --on-bg:#1b211d; --on-bg-soft:#55594f;
+  --ink:#1b211d; --paper:#fbf8f0; --slip:#f4ecd2; --muted:#5f635a; --hl:#ffd24a;
+  --terra:#b8472f; --teal:#17685d; --sun:#f2a93b;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --head:"Bricolage Grotesque","Arial Black",Impact,sans-serif;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a16;--hl:#ffd24a}}
-:root[data-theme="dark"]{--bg:#141a16}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--on-bg:#f4efe2;--on-bg-soft:#b3b9ab}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.5;
-  background-image:radial-gradient(rgba(127,127,100,.18) 1px,transparent 1px);background-size:18px 18px}
-.kanga{height:14px;background:repeating-linear-gradient(90deg,var(--terra) 0 28px,var(--sun) 28px 42px,var(--teal) 42px 70px,var(--ink) 70px 76px)}
-main{max-width:430px;margin:0 auto;padding:44px 16px 72px}
-.receipt{position:relative;background:var(--paper);padding:28px 22px 26px;box-shadow:0 18px 40px rgba(0,0,0,.28);transform:rotate(-.6deg)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background-color:var(--bg);color:var(--on-bg);font-family:var(--head);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(rgba(127,127,100,.18) 1px,transparent 1px);background-size:18px 18px;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+img{display:block;max-width:100%;height:auto}
+h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.kanga{height:14px;background:repeating-linear-gradient(90deg,#c8553d 0 28px,var(--sun) 28px 42px,#1f7a6d 42px 70px,#1b211d 70px 76px)}
+
+.page{max-width:1280px;margin:0 auto;padding:44px 16px 56px;display:grid;gap:64px}
+
+/* ---- the receipt ---- */
+.receipt{position:relative;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:14px;padding:28px 22px 26px;
+  box-shadow:0 18px 40px rgba(0,0,0,.22);transform:rotate(-.6deg);max-width:430px;width:100%;margin:0 auto}
 .receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:10px;
   background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px}
 .receipt::before{top:-9px;transform:scaleY(-1)}
 .receipt::after{bottom:-9px}
-.line{opacity:0;transform:translateY(6px);animation:print .45s steps(4) forwards;animation-delay:calc(var(--i)*90ms)}
+.line{opacity:0;transform:translateY(6px);animation:print .45s steps(4) forwards;animation-delay:calc(var(--i)*80ms)}
 @keyframes print{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.line{animation:none;opacity:1;transform:none}}
-.top{text-align:center}
-.logo{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:.95;margin:0}
-.logo span{background:var(--hl);padding:0 .12em;box-decoration-break:clone}
-.sub{margin:6px 0 0;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.stamp{position:absolute;right:14px;top:96px;width:92px;height:92px;border:3px double var(--stamp);border-radius:50%;color:var(--stamp);
-  display:grid;place-items:center;text-align:center;font-weight:600;font-size:10px;letter-spacing:.12em;line-height:1.25;transform:rotate(14deg);opacity:.85;mix-blend-mode:multiply;pointer-events:none}
-.stamp b{display:block;font-size:15px;letter-spacing:.06em}
-.meta{display:flex;justify-content:space-between;gap:8px;margin:20px 0 0;font-size:12px;color:var(--muted)}
+.logo{font-family:var(--head);font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:.95;margin:0}
+.logo span{background:var(--hl);padding:0 .1em;margin-left:-.1em}
+.by{margin-top:10px;font-size:13px;color:var(--muted);padding-right:96px}
+.stamp{position:absolute;right:16px;top:20px;width:88px;height:88px;border:3px double var(--terra);border-radius:50%;color:var(--terra);
+  display:grid;place-items:center;text-align:center;font-weight:600;font-size:10px;letter-spacing:.1em;line-height:1.25;transform:rotate(14deg);opacity:.85;pointer-events:none}
+.stamp b{display:block;font-size:15px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:18px;font-size:12px;color:var(--muted)}
 .rule{border:0;border-top:2px dashed var(--ink);opacity:.5;margin:14px 0}
-.intro{margin:0;font-size:13px}
-.item{display:block;color:inherit;text-decoration:none;padding:13px 6px;min-height:48px;margin:0 -6px;position:relative;-webkit-tap-highlight-color:transparent}
-.item .row{display:flex;align-items:baseline;gap:6px}
-.item .n{color:var(--muted);font-size:12px}
-.item .name{font-weight:600;font-size:16px;white-space:nowrap}
-.item .dots{flex:1;border-bottom:2px dotted var(--muted);transform:translateY(-4px);min-width:12px}
-.item .tag{font-size:11px;font-weight:600;letter-spacing:.06em}
-.item .d{display:block;margin:3px 0 0 24px;font-size:12px;color:var(--muted);line-height:1.45}
-.item .go{display:block;margin:4px 0 0 24px;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--teal)}
-.item:focus-visible,.item:active{background:var(--hl);outline:0}
-.item:focus-visible .d,.item:active .d,.item:focus-visible .go,.item:active .go,.item:focus-visible .n,.item:active .n{color:var(--ink)}
-@media (hover:hover){.item:hover{background:var(--hl)}.item:hover .d,.item:hover .go,.item:hover .n{color:var(--ink)}}
-.item:active{transform:translateX(3px)}
-.item::after{content:"✓";position:absolute;right:4px;top:8px;font-weight:700;color:var(--terra);opacity:0;transform:scale(.4) rotate(-20deg);transition:.18s}
-.item:hover::after,.item:active::after{opacity:1;transform:none}
+.intro{font-size:14px}
+.tab a{display:flex;align-items:baseline;gap:6px;min-height:36px;padding:7px 6px;margin:0 -6px;color:inherit;text-decoration:none;font-weight:600;font-size:15px}
+.tab .dots{flex:1;border-bottom:2px dotted var(--muted);transform:translateY(-4px);min-width:12px}
+.tab .tag{font-size:12px;font-weight:500;color:var(--muted)}
+.tab a:focus-visible,.tab a:active{background:var(--hl)}
+.tab a:active .tag,.tab a:focus-visible .tag{color:var(--ink)}
+@media (hover:hover){.tab a:hover{background:var(--hl)}.tab a:hover .tag{color:var(--ink)}}
 .sum{display:flex;justify-content:space-between;font-size:13px;margin:2px 0}
-.total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--head);font-weight:800;font-size:24px;margin:6px 0}
-.pay{display:flex;gap:10px;margin-top:6px}
-.pay a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--paper);background:var(--ink);text-decoration:none;font-weight:600;font-size:13px;padding:12px 6px;border-radius:2px;box-shadow:3px 3px 0 var(--terra);transition:.12s}
-.pay a:hover,.pay a:focus-visible{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--terra);outline:0}
-.bar{height:46px;margin:20px auto 6px;max-width:260px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px,var(--ink) 14px 15px,transparent 15px 19px)}
-.thanks{text-align:center;font-size:12px;color:var(--muted);margin:0}
-.thanks b{color:var(--ink);font-family:var(--head);font-size:17px;display:block;margin-bottom:2px}
-.foot{text-align:center;margin-top:34px;font-size:11px;color:var(--muted);letter-spacing:.04em}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .foot{color:#9aa395}}
-:root[data-theme="dark"] .foot{color:#9aa395}
-@media (max-width:360px){.stamp{display:none}.logo{font-size:38px}}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--head);font-weight:800;font-size:23px;margin:4px 0 16px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.btn{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 14px/1.2 var(--mono);text-decoration:none;color:var(--paper);background:var(--ink);
+  border:0;border-radius:2px;box-shadow:3px 3px 0 var(--terra);cursor:pointer;padding:10px 8px;transition:transform .12s,box-shadow .12s}
+.btn.wide{grid-column:1/-1;min-height:52px;font-size:15px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--terra)}
+@media (hover:hover){.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--terra)}}
+.plain{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.plain:active{transform:none;box-shadow:inset 0 0 0 2px var(--ink);background:var(--hl)}
+@media (hover:hover){.plain:hover{transform:none;box-shadow:inset 0 0 0 2px var(--ink);background:var(--hl)}}
 
-.meta{flex-wrap:wrap}
-.item .row{flex-wrap:nowrap}
-.item .name{white-space:normal;min-width:0}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
-.receipt{transition:transform .35s ease}
-/* tear strip */
-.tearwrap{margin:22px -22px -26px}
-.tear{all:unset;box-sizing:border-box;display:block;width:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:6px 0;position:relative;background:var(--paper)}
+/* ---- the work ---- */
+.main{min-width:0;display:grid;gap:72px}
+.main h2{font-weight:800;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+.lead{margin-top:10px;max-width:58ch;color:var(--on-bg-soft);font-size:17px}
+.work{display:grid;gap:52px 32px;margin-top:32px}
+.job h3{font-weight:800;font-size:25px;letter-spacing:-.015em;line-height:1.15;margin-top:18px}
+.job p{margin-top:6px;max-width:62ch}
+.job .more{color:var(--on-bg-soft)}
+.shot{display:block;background:var(--paper);padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .2s}
+.shot img{width:100%}
+@media (hover:hover){a.shot:hover{transform:translateY(-4px) rotate(-.3deg)}}
+.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+.go a,.list a,.foot a{color:inherit;font-weight:600;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:5px}
+.go a{display:inline-block;padding:8px 0}
+@media (hover:hover){.go a:hover,.list a:hover,.foot a:hover{text-decoration-color:#c8553d}}
+.noshot{border-left:14px solid var(--sun);padding-left:20px}
+.noshot h3{margin-top:0}
+
+.list{margin-top:24px;border-top:2px dashed var(--on-bg-soft)}
+.list li{padding:16px 0;border-bottom:2px dashed var(--on-bg-soft);display:grid;gap:2px 28px}
+.list b,.list a{font-weight:800;font-size:19px;letter-spacing:-.01em;justify-self:start}
+.list p{color:var(--on-bg-soft);max-width:62ch}
+
+/* ---- tear-off order slip ---- */
+.order{background:var(--paper);color:var(--ink);padding:30px 22px 0;box-shadow:0 18px 40px rgba(0,0,0,.18);overflow:hidden}
+.order>p{margin-top:8px;max-width:52ch}
+.tear{all:unset;box-sizing:border-box;display:block;width:calc(100% + 44px);margin:22px -22px 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--paper);position:relative}
 .tear:active{cursor:grabbing}
-.tear .perf{display:block;border-top:3px dotted var(--ink);opacity:.55;margin:0 8px}
-.tear .tl{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:600;font-size:12px;letter-spacing:.14em;text-align:center}
-.tear .tl i{font-style:normal;font-size:18px;color:var(--terra);display:inline-block;animation:snip 1.6s ease-in-out infinite;transform-origin:50% 50%}
-.tear .tl em{font-style:normal;color:var(--muted);letter-spacing:.04em;font-weight:500}
-@keyframes snip{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-18deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-12deg)}}
+.tear:focus-visible{outline:3px solid var(--terra);outline-offset:-3px}
+.perf{display:block;border-top:3px dotted var(--ink);opacity:.55;margin:0 8px}
+.tl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;min-height:60px;padding:8px 14px;font:600 14px/1.4 var(--mono);text-align:center}
+.tl i{font-style:normal;font-size:20px;color:var(--terra)}
 .tear.back{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .tear.gone{pointer-events:none;animation:fall .75s cubic-bezier(.5,0,.9,.5) forwards}
-@keyframes fall{to{transform:translate(calc(var(--dx,1)*120%),160px) rotate(calc(var(--dx,1)*22deg));opacity:0}}
-.slipwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease .15s}
+@keyframes fall{to{transform:translate(calc(var(--dx,1)*60%),160px) rotate(calc(var(--dx,1)*22deg));opacity:0}}
+.slipwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease .1s;margin:0 -22px}
 .slipwrap.open{grid-template-rows:1fr}
 .slipwrap>div{overflow:hidden;min-height:0}
-.slip{position:relative;background:var(--slip);margin:0;padding:24px 22px 28px;border-top:3px dotted var(--ink)}
-.slip::before,.slip::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--paper)}
-.slip::before{left:-8px}.slip::after{right:-8px}
-.slip h2{font-family:var(--head);font-weight:800;font-size:26px;letter-spacing:-.02em;margin:0 0 2px;line-height:1.05}
-.slip p{margin:0 0 14px;font-size:12px;color:var(--muted)}
-.slip label{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;margin:10px 0 4px}
-.slip input,.slip textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--ink);border-radius:0;padding:8px 2px;min-height:44px;resize:vertical}
+.slip{background:var(--slip);padding:20px 22px 28px;border-top:3px dotted var(--ink)}
+.slip label{display:block;font-weight:600;font-size:15px;margin:14px 0 2px}
+.slip input,.slip textarea{width:100%;font:400 16px/1.5 var(--mono);color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--ink);border-radius:0;padding:8px 2px;min-height:44px;resize:vertical}
 .slip input:focus,.slip textarea:focus{outline:0;background:var(--hl);border-bottom-style:solid}
-.slip .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.slip .btns>*{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;font:inherit;font-weight:600;font-size:13px;text-decoration:none;color:var(--paper);background:var(--ink);border:0;border-radius:2px;box-shadow:3px 3px 0 var(--terra);cursor:pointer;padding:0 8px;transition:.12s}
-.slip .btns>*:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--terra)}
-@media (hover:hover){.slip .btns>*:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--terra)}}
-.slip .stub{margin-top:16px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:.08em}
-@media (prefers-reduced-motion:reduce){.tear .tl i{animation:none}.tear.gone{animation:none;display:none}.slipwrap{transition:none}}
-@media (max-width:380px){main{padding:30px 12px 56px}.receipt{padding:24px 16px 22px}.tearwrap{margin:20px -16px -22px}.item .name{font-size:15px}.item .d,.item .go{margin-left:22px}.slip{padding:22px 16px 24px}.tear .tl em{display:none}}
-@media (min-width:600px){main{padding-top:56px}}
-@media (min-width:900px){
-  body{font-size:15px}
-  main{max-width:520px;padding:80px 20px 96px}
-  .receipt{padding:40px 34px 34px}
-  .tearwrap{margin:26px -34px -34px}
-  .slip{padding:28px 34px 32px}
-  .logo{font-size:58px}
-  .stamp{top:128px;right:20px;width:104px;height:104px;font-size:11px}
-  .item .name{font-size:17px}
-  .item .d,.item .go{font-size:12.5px}
+.slip .btns{margin-top:22px}
+.said{min-height:1.5em;margin-top:12px;font-size:14px}
+
+.foot{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:15px;color:var(--on-bg-soft)}
+.foot a{padding:6px 0;color:var(--on-bg)}
+.foot nav{display:flex;gap:22px}
+
+@media (max-width:360px){.stamp{display:none}.by{padding-right:0}.logo{font-size:40px}}
+@media (min-width:640px){
+  .work{grid-template-columns:repeat(6,1fr)}
+  .job{grid-column:span 3}
+  .job.big{grid-column:1/-1}
+  .job.third:last-child{grid-column:2/span 4}
+  .job.big h3{font-size:34px}
+  .job.big .shot{padding:12px}
+  .list li{grid-template-columns:minmax(180px,1fr) 2.4fr;align-items:baseline}
+  .order{padding:40px 40px 0}
+  .tear{width:calc(100% + 80px);margin:26px -40px 0}
+  .slipwrap{margin:0 -40px}
+  .slip{padding:24px 40px 36px}
+  .slip .btns{grid-template-columns:repeat(3,1fr)}
 }
-@media (min-width:900px) and (hover:hover){.receipt:hover{transform:rotate(0)}}
-@media (min-width:1400px){main{max-width:560px}}
-@media (max-height:520px) and (orientation:landscape){main{padding-top:24px}}
+@media (min-width:1060px){
+  .page{grid-template-columns:372px minmax(0,1fr);gap:64px;padding:64px 32px 72px;align-items:start}
+  .side{align-self:stretch}
+}
+@media (min-width:860px){.job.third,.job.third:last-child{grid-column:span 2}.job.third h3{font-size:22px}}
+@media (min-width:1060px) and (min-height:800px){.receipt{position:sticky;top:36px}}
+@media (min-width:1060px) and (hover:hover){.receipt{transition:transform .35s ease}.receipt:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .line{animation:none;opacity:1;transform:none}
+  .tear.gone{animation:none;display:none}
+  .slipwrap,.shot,.receipt,.btn{transition:none}
+}
+@media print{.line{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="kanga"></div>
-<main>
-<article class="receipt">
+<div class="page">
+
+<header class="side">
+<div class="receipt">
   <div class="stamp" aria-hidden="true"><div>MOMBASA<b>PAID</b>KENYA</div></div>
-
-  <header class="top line" style="--i:0">
-    <h1 class="logo"><span>Bunifu</span>Lab</h1>
-    <p class="sub">Independent builder · Mombasa, KE</p>
-  </header>
-
-  <div class="meta line" style="--i:1"><span id="rno">RCPT #0000</span><span id="when">—</span></div>
-  <div class="meta line" style="--i:1;margin-top:2px"><span>Cashier: Mark Mgharo</span><span>Till 01</span></div>
-  <hr class="rule line" style="--i:2">
+  <h1 class="logo line" style="--i:0"><span>Bunifu</span>Lab</h1>
+  <p class="by line" style="--i:0">Mark Mgharo, independent builder in Mombasa</p>
+  <div class="meta line" style="--i:1"><span id="rno">RCPT #0000</span><span id="when"></span></div>
+  <hr class="rule line" style="--i:1">
   <p class="intro line" style="--i:2">I turn practical problems into useful software. Here’s what’s on your tab:</p>
-  <hr class="rule line" style="--i:3">
-
-  <a class="item line" style="--i:4" href="https://bunifulab.pythonanywhere.com/accounts/login/">
-    <span class="row"><span class="n">01</span><span class="name">Mauzo</span><span class="dots"></span><span class="tag">LIVE</span></span>
-    <span class="d">Sales and stock for everyday retail. One place for sales, inventory and workflows.</span><span class="go">OPEN APP →</span>
-  </a>
-  <a class="item line" style="--i:5" href="https://techiemak.pythonanywhere.com/">
-    <span class="row"><span class="n">02</span><span class="name">UremboPro</span><span class="dots"></span><span class="tag">DEMO</span></span>
-    <span class="d">Salon management demo: services, retail stock, clients and sales, on sample data.</span><span class="go">OPEN DEMO →</span>
-  </a>
-  <a class="item line" style="--i:6" href="https://chakula-chetu.vercel.app/">
-    <span class="row"><span class="n">03</span><span class="name">Chakula Chetu</span><span class="dots"></span><span class="tag">LIVE</span></span>
-    <span class="d">Baby-weaning planner with local Kenyan foods, plus a sensory friendly feeding guide.</span><span class="go">OPEN WEB APP →</span>
-  </a>
-  <a class="item line" style="--i:7" href="https://erc-unlock.vercel.app/">
-    <span class="row"><span class="n">04</span><span class="name">Toyota ERC Unlock</span><span class="dots"></span><span class="tag">LIVE</span></span>
-    <span class="d">Unlock codes for compatible Toyota Japanese head units.</span><span class="go">OPEN TOOL →</span>
-  </a>
-  <a class="item line" style="--i:8" href="https://github.com/stickmanKE/slipdrop">
-    <span class="row"><span class="n">05</span><span class="name">SlipDrop</span><span class="dots"></span><span class="tag">SRC</span></span>
-    <span class="d">Smoother, nicer POS receipts. (Yes, you’re holding one.)</span><span class="go">VIEW CODE →</span>
-  </a>
-  <a class="item line" style="--i:9" href="https://github.com/stickmanKE">
-    <span class="row"><span class="n">06</span><span class="name">Pi Media Server</span><span class="dots"></span><span class="tag">OSS</span></span>
-    <span class="d">Self-hosted Jellyfin, Sonarr and Radarr on a Raspberry Pi.</span><span class="go">EXPLORE →</span>
-  </a>
-
-  <hr class="rule line" style="--i:10">
-  <div class="sum line" style="--i:10"><span>Items shipped</span><span>6</span></div>
-  <div class="sum line" style="--i:10"><span>Bugs (claimed)</span><span>0</span></div>
-  <div class="sum line" style="--i:10"><span>Chai</span><span>∞</span></div>
-  <div class="total line" style="--i:11"><span>TOTAL</span><span>useful things</span></div>
+  <hr class="rule line" style="--i:2">
+  <nav class="tab" aria-label="Projects">
+    <a class="line" style="--i:3" href="#urembo-pro">Urembo Pro<span class="dots"></span><span class="tag">demo</span></a>
+    <a class="line" style="--i:4" href="#happy-hair">Happy Hair<span class="dots"></span><span class="tag">live</span></a>
+    <a class="line" style="--i:5" href="#netpulse">NetPulse<span class="dots"></span><span class="tag">code</span></a>
+    <a class="line" style="--i:6" href="#mauzo">Mauzo<span class="dots"></span><span class="tag">demo</span></a>
+    <a class="line" style="--i:7" href="#chakula-chetu">Chakula Chetu<span class="dots"></span><span class="tag">live</span></a>
+    <a class="line" style="--i:8" href="#erc-unlock">ERC Unlock<span class="dots"></span><span class="tag">live</span></a>
+    <a class="line" style="--i:9" href="#tawi">Tawi<span class="dots"></span><span class="tag">live</span></a>
+    <a class="line" style="--i:10" href="#open-source">Open source<span class="dots"></span><span class="tag">x4</span></a>
+  </nav>
   <hr class="rule line" style="--i:11">
-  <p class="intro line" style="--i:12">Payment method: say hello. Collaborations, practical problems and feedback welcome.</p>
-  <div class="pay line" style="--i:12">
-    <a href="https://github.com/stickmanKE">GitHub ↗</a>
-    <a href="https://www.tiktok.com/@bunifulab">TikTok ↗</a>
+  <div class="sum line" style="--i:11"><span>Bugs (claimed)</span><span>0</span></div>
+  <div class="sum line" style="--i:11"><span>Chai</span><span>∞</span></div>
+  <div class="total line" style="--i:12"><span>Total</span><span>11 useful things</span></div>
+  <div class="btns line" style="--i:13">
+    <a class="btn wide" href="https://wa.me/254715197114?text=Hi%20Mark%2C%20I%20saw%20your%20work%20on%20bunifulab%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="btn plain" href="mailto:bunifulab@gmail.com?subject=Hello%20from%20Bunifu%20Lab">Email me</a>
+    <a class="btn plain" href="#order" id="openorder">Write a brief</a>
   </div>
-  <div class="bar line" style="--i:13" aria-hidden="true"></div>
-  <p class="thanks line" style="--i:13"><b>Asante, karibu tena.</b>Keep this receipt. No refunds, only updates.</p>
-  <div class="tearwrap line" style="--i:14">
-    <button class="tear" id="tear" type="button" aria-expanded="false" aria-controls="slipwrap"><span class="perf"></span><span class="tl"><i aria-hidden="true">✂</i>TEAR HERE <em>· drag or tap to say hello</em></span><span class="perf"></span></button>
-    <div class="slipwrap" id="slipwrap" inert><div>
-      <form class="slip" id="slip" onsubmit="return false">
-        <h2>Say hello.</h2>
-        <p>Stub no. 001 · Tell me what you need built.</p>
-        <label for="nm">YOUR NAME</label>
-        <input id="nm" name="name" autocomplete="name" maxlength="60">
-        <label for="msg">MESSAGE</label>
-        <textarea id="msg" name="message" rows="3" maxlength="500"></textarea>
-        <div class="btns" id="btns">
-          <button type="button" id="copy">Copy message</button>
-          <a href="https://www.tiktok.com/@bunifulab" target="_blank" rel="noopener">DM on TikTok ↗</a>
-        </div>
-        <div class="stub">- - - KEEP THIS STUB - - -</div>
-      </form>
-    </div></div>
+</div>
+</header>
+
+<main class="main">
+
+<section aria-labelledby="work-h">
+  <h2 id="work-h">Software that shops, salons and internet providers can run on</h2>
+  <p class="lead">Built around how business works here: M‑Pesa at the till, WhatsApp for customers, and power or internet that sometimes goes.</p>
+
+  <div class="work">
+    <article class="job big" id="urembo-pro">
+      <a class="shot" href="https://techiemak.pythonanywhere.com/" tabindex="-1" aria-hidden="true"><img src="images/urembo-pro.webp" width="1600" height="1000" alt="" fetchpriority="high"></a>
+      <h3>Urembo Pro</h3>
+      <p>The whole salon from one counter: a till with M‑Pesa and split payments, appointments, stylist commissions, stock and a weekly report for the owner.</p>
+      <p class="more">For salons, barbershops and cosmetics shops. It runs on the shop’s own PC, so sales carry on when the internet is down.</p>
+      <div class="go"><a href="https://techiemak.pythonanywhere.com/">Try the Urembo Pro demo</a></div>
+    </article>
+
+    <article class="job" id="happy-hair">
+      <a class="shot" href="https://www.happyhair.co.ke/" tabindex="-1" aria-hidden="true"><img src="images/happy-hair.webp" width="1200" height="750" alt="" loading="lazy"></a>
+      <h3>Happy Hair</h3>
+      <p>Website for a hair and beauty salon in Mombasa. Clients see prices in shillings or dollars, pick their services and send the quote to the salon on WhatsApp.</p>
+      <div class="go"><a href="https://www.happyhair.co.ke/">Visit Happy Hair</a></div>
+    </article>
+
+    <article class="job" id="netpulse">
+      <a class="shot" href="https://github.com/stickmanKE/NetPulse" tabindex="-1" aria-hidden="true"><img src="images/netpulse.webp" width="1200" height="750" alt="" loading="lazy"></a>
+      <h3>NetPulse</h3>
+      <p>Billing and network control for internet providers. Customers pay by M‑Pesa, and their MikroTik connection is suspended or restored automatically.</p>
+      <div class="go"><a href="https://github.com/stickmanKE/NetPulse">See NetPulse on GitHub</a></div>
+    </article>
+
+    <article class="job big noshot" id="mauzo">
+      <h3>Mauzo</h3>
+      <p>Sales and stock for everyday retail shops, with separate sign-ins for the owner, manager and cashier.</p>
+      <div class="go"><a href="https://bunifulab.pythonanywhere.com/accounts/login/">Try the Mauzo demo</a></div>
+    </article>
+
+    <article class="job third" id="chakula-chetu">
+      <a class="shot" href="https://chakula-chetu.vercel.app/" tabindex="-1" aria-hidden="true"><img src="images/chakula-chetu.webp" width="900" height="562" alt="" loading="lazy"></a>
+      <h3>Chakula Chetu</h3>
+      <p>A baby-weaning planner that builds a week of meals from local Kenyan foods, with a sensory-friendly guide for autistic children.</p>
+      <div class="go"><a href="https://chakula-chetu.vercel.app/">Plan a week of meals</a></div>
+    </article>
+
+    <article class="job third" id="erc-unlock">
+      <a class="shot" href="https://erc-unlock.vercel.app/" tabindex="-1" aria-hidden="true"><img src="images/erc-unlock.webp" width="900" height="562" alt="" loading="lazy"></a>
+      <h3>Toyota ERC Unlock</h3>
+      <p>Unlock codes for Toyota Japanese head units after a battery change. Pay by M‑Pesa or PayPal, in English or Swahili.</p>
+      <div class="go"><a href="https://erc-unlock.vercel.app/">Open ERC Unlock</a></div>
+    </article>
+
+    <article class="job third" id="tawi">
+      <a class="shot" href="https://stickmanke.github.io/Tawi/setup.html" tabindex="-1" aria-hidden="true"><img src="images/tawi.webp" width="900" height="562" alt="" loading="lazy"></a>
+      <h3>Tawi</h3>
+      <p>A free link page and portfolio for freelancers. Fill in a form, watch the page take shape, then download it and host it for nothing.</p>
+      <div class="go"><a href="https://stickmanke.github.io/Tawi/setup.html">Make your own page</a><a href="https://github.com/stickmanKE/Tawi">See Tawi on GitHub</a></div>
+    </article>
   </div>
-</article>
-<p class="foot">© 2026 Mark Mgharo / Bunifulab · Made with intent in Mombasa</p>
+</section>
+
+<section aria-labelledby="open-source">
+  <h2 id="open-source">Free for other developers</h2>
+  <ul class="list">
+    <li><a href="https://github.com/stickmanKE/slipdrop">SlipDrop</a><p>Receipts that feed out of the screen like a thermal printer, then print. No dependencies. (Yes, you’re holding one.)</p></li>
+    <li><a href="https://github.com/stickmanKE/django-mpesa">Django M‑Pesa</a><p>M‑Pesa payments for Django: STK push, paybill and sending money to customers.</p></li>
+    <li><a href="https://github.com/stickmanKE/mycut-latest-coreldraw-support">CorelDRAW to vinyl cutter</a><p>Adds a Cut button to CorelDRAW that sends designs straight to the plotter. Test version.</p></li>
+    <li><a href="https://github.com/stickmanKE/raspberry-pi-media-server">Pi Media Server</a><p>Self-hosted Jellyfin, Sonarr and Radarr on a Raspberry Pi.</p></li>
+  </ul>
+</section>
+
+<section aria-labelledby="build-h">
+  <h2 id="build-h">What I can build for you</h2>
+  <ul class="list">
+    <li><b>Business systems</b><p>Tills, stock, bookings, staff and owner reports, online or on your own PC.</p></li>
+    <li><b>Payments</b><p>M‑Pesa and card checkout, matched to the right customer automatically.</p></li>
+    <li><b>Websites</b><p>Service menus, prices and quotes that arrive on your WhatsApp.</p></li>
+    <li><b>WhatsApp assistants</b><p>Chatbots that answer common questions for service businesses.</p></li>
+    <li><b>Networks</b><p>MikroTik hotspot login pages, remote access and self-hosted servers.</p></li>
+  </ul>
+</section>
+
+<section class="order" id="order" aria-labelledby="order-h">
+  <h2 id="order-h">Tell me what you need built</h2>
+  <p>A few lines are enough: what your business does and what is slowing you down.</p>
+  <button class="tear" id="tear" type="button" aria-expanded="false" aria-controls="slipwrap"><span class="perf"></span><span class="tl"><i aria-hidden="true">✂</i>Tear here to write your brief</span><span class="perf"></span></button>
+  <div class="slipwrap" id="slipwrap" inert><div>
+    <form class="slip" id="slip">
+      <label for="nm">Your name</label>
+      <input id="nm" name="name" autocomplete="name" maxlength="60">
+      <label for="msg">What do you need?</label>
+      <textarea id="msg" name="message" rows="4" maxlength="800"></textarea>
+      <div class="btns">
+        <button class="btn" type="submit">Send on WhatsApp</button>
+        <button class="btn plain" type="button" id="mail">Send by email</button>
+        <button class="btn plain" type="button" id="copy">Copy message</button>
+      </div>
+      <p class="said" id="said" role="status"></p>
+    </form>
+  </div></div>
+</section>
+
+<footer class="foot">
+  <span>Asante, karibu tena. © <span id="yr">2026</span> Mark Mgharo</span>
+  <nav aria-label="Elsewhere"><a href="https://github.com/stickmanKE">GitHub</a><a href="https://www.tiktok.com/@bunifulab">TikTok</a></nav>
+</footer>
 </main>
+</div>
+
 <script>
+/* Your contact details. WhatsApp number in international format, without the +.
+   The buttons on the receipt have their own links in the HTML above. */
+var CONTACT={whatsapp:"254715197114",email:"bunifulab@gmail.com"};
+
 (function(){
-  var d=new Date();
-  var p=function(n){return String(n).padStart(2,"0")};
+  var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
   document.getElementById("when").textContent=p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes());
   var n=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%10000;
   document.getElementById("rno").textContent="RCPT #"+String(n).padStart(4,"0");
+  document.getElementById("yr").textContent=d.getFullYear();
 })();
 
 (function(){
-  /* Contact details: WhatsApp number in international format without +. Add an email below to show an Email button. */
-  var CONTACT={whatsapp:"254715197114",email:""};
-
-  var tear=document.getElementById("tear"),wrap=document.getElementById("slipwrap"),btns=document.getElementById("btns"),
-      nm=document.getElementById("nm"),msg=document.getElementById("msg"),copy=document.getElementById("copy");
-  var torn=false,sx=0,dx=0,moving=false,pid=null;
+  var $=function(id){return document.getElementById(id)};
+  var tear=$("tear"),wrap=$("slipwrap"),nm=$("nm"),msg=$("msg"),said=$("said");
+  var torn=false,sx=0,dx=0,moving=false;
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
   function text(){
-    var n=nm.value.trim()||"someone",m=msg.value.trim()||"I’d like to talk about a project.";
-    return "Hi Mark, it’s "+n+". "+m+" (via bunifulab)";
+    var n=nm.value.trim(),m=msg.value.trim()||"I’d like to talk about a project.";
+    return "Hi Mark"+(n?", it’s "+n:"")+". "+m+" (via bunifulab)";
   }
-  function addBtn(label,href){var a=document.createElement("a");a.textContent=label;a.target="_blank";a.rel="noopener";a.href="#";
-    a.addEventListener("click",function(){a.href=href();});btns.insertBefore(a,copy);}
-  if(CONTACT.whatsapp)addBtn("WhatsApp ↗",function(){return "https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(text());});
-  if(CONTACT.email)addBtn("Email ↗",function(){return "mailto:"+CONTACT.email+"?subject="+encodeURIComponent("Hello from Bunifulab")+"&body="+encodeURIComponent(text());});
-  copy.addEventListener("click",function(){
-    var done=function(){var o=copy.textContent;copy.textContent="Copied ✓";setTimeout(function(){copy.textContent="Copy message"},1600);};
-    try{navigator.clipboard.writeText(text()).then(done,done);}catch(e){done();}
+  $("slip").addEventListener("submit",function(e){
+    e.preventDefault();
+    window.open("https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(text()),"_blank","noopener");
+  });
+  $("mail").addEventListener("click",function(){
+    location.href="mailto:"+CONTACT.email+"?subject="+encodeURIComponent("New project")+"&body="+encodeURIComponent(text());
+  });
+  $("copy").addEventListener("click",function(){
+    var ok=function(){said.textContent="Message copied."},no=function(){said.textContent="Your browser blocked copying. Select the text above and copy it instead."};
+    if(navigator.clipboard)navigator.clipboard.writeText(text()).then(ok,no);else no();
   });
 
   function rip(dir){
     if(torn)return;torn=true;
-    tear.style.transform="";tear.style.setProperty("--dx",dir||1);
-    tear.classList.add("gone");tear.setAttribute("aria-expanded","true");
+    tear.style.transform="";tear.style.setProperty("--dx",dir);
+    tear.setAttribute("aria-expanded","true");
     wrap.classList.add("open");wrap.removeAttribute("inert");
-    var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var fin=function(){tear.style.display="none";};
-    if(reduce)fin();else tear.addEventListener("animationend",function(e){if(e.animationName==="fall")fin();});
-    setTimeout(function(){try{nm.focus({preventScroll:true});wrap.scrollIntoView({behavior:reduce?"auto":"smooth",block:"end"});}catch(e){}},700);
+    var fin=function(){tear.style.display="none"};
+    if(reduce)fin();else{tear.classList.add("gone");setTimeout(fin,760);}
+    setTimeout(function(){nm.focus({preventScroll:true});wrap.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});},reduce?0:800);
   }
-  tear.addEventListener("pointerdown",function(e){if(torn)return;moving=true;sx=e.clientX;dx=0;pid=e.pointerId;tear.classList.remove("back");try{tear.setPointerCapture(pid);}catch(_){}});
+  tear.addEventListener("pointerdown",function(e){if(torn)return;moving=true;sx=e.clientX;dx=0;tear.classList.remove("back");try{tear.setPointerCapture(e.pointerId);}catch(_){}});
   tear.addEventListener("pointermove",function(e){if(!moving)return;dx=e.clientX-sx;tear.style.transform="translateX("+dx+"px) rotate("+(dx/45)+"deg)";});
-  function end(){
+  tear.addEventListener("pointerup",function(){
     if(!moving)return;moving=false;
-    if(Math.abs(dx)>70||Math.abs(dx)<6)rip(dx<0?-1:1);
+    if(Math.abs(dx)>70)rip(dx<0?-1:1);
     else{tear.classList.add("back");tear.style.transform="";}
-  }
-  tear.addEventListener("pointerup",end);
+  });
   tear.addEventListener("pointercancel",function(){moving=false;tear.classList.add("back");tear.style.transform="";});
-  tear.addEventListener("click",function(e){if(e.detail===0)rip(1);}); /* keyboard */
+  tear.addEventListener("click",function(){if(Math.abs(dx)<6)rip(1);dx=0;});
+  $("openorder").addEventListener("click",function(){setTimeout(function(){rip(1)},reduce?0:700)});
+  if(location.hash==="#order")rip(1);
 })();
 </script>
 </body>
